@@ -5,7 +5,7 @@ go 1.26.5
 require (
 	github.com/byteness/keyring v1.9.0
 	github.com/juju/persistent-cookiejar v1.0.0
-	github.com/majd/ipatool/v2 v2.8.2-0.20261213172248-b8a7eb2565ca
+	github.com/majd/ipatool/v2 v2.8.2-0.20261214004609-c06da8805a20
 	github.com/schollz/progressbar/v3 v3.19.1
 	howett.net/plist v1.0.1
 )
