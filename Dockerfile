@@ -5,9 +5,10 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 # ipatool links the keyring with cgo, so build natively (no cross-compiling).
+# The ipatool CLI is built from this module (a `tool` in go.mod), not with
+# `go install module@version`, so it honours go.mod's replace like the bot does.
 RUN CGO_ENABLED=1 go build -trimpath -o /out/unfairplay-bot . \
- && GOBIN=/out CGO_ENABLED=1 go install -trimpath \
-      "github.com/majd/ipatool/v2@$(go list -m -f '{{.Version}}' github.com/majd/ipatool/v2)" \
+ && CGO_ENABLED=1 go build -trimpath -o /out/ipatool github.com/majd/ipatool/v2 \
  && . ./deps.env \
  && GOBIN=/out CGO_ENABLED=0 go install -trimpath \
       "github.com/DrWhax/unfairplay/cmd/unfairplay@${UNFAIRPLAY_VERSION}" \

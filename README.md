@@ -209,6 +209,10 @@ idle. Serve it with `deploy/systemd/Caddyfile`.
 
 `deps.env` sets how each dependency is tracked: `main`, `release`, or
 `prerelease`. ipatool is pinned in `go.mod`; UnfairPlay in `deps.env`.
+While `go.mod` replaces ipatool with a patched fork (currently
+`missuo/ipatool` for [majd/ipatool#704](https://github.com/majd/ipatool/issues/704)),
+the update leaves ipatool alone and warns when upstream moves; drop the
+`replace` once upstream has the fix.
 
 1. `.github/workflows/update-deps.yml` runs every 6 hours. It resolves the
    newest allowed versions (`scripts/update-deps.sh`), runs vet and race

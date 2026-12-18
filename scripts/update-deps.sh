@@ -24,7 +24,16 @@ changes=()
 
 current_ipatool=$(go list -m -f '{{.Version}}' "$IPATOOL_MODULE")
 next_ipatool=$(resolve "$IPATOOL_MODULE" "$IPATOOL_TRACK")
-if [[ "$next_ipatool" != "$current_ipatool" ]]; then
+replaced_ipatool=$(go list -m -f '{{with .Replace}}{{.Path}}@{{.Version}}{{end}}' "$IPATOOL_MODULE")
+if [[ -n "$replaced_ipatool" ]]; then
+	# A replace pins a patched fork. Bumping the require line would not change
+	# the build, so leave ipatool alone and flag new upstream commits instead.
+	if [[ "$next_ipatool" != "$current_ipatool" ]]; then
+		msg="ipatool is replaced by $replaced_ipatool; upstream moved $current_ipatool -> $next_ipatool. Rebase the fork or drop the replace."
+		echo "$msg" >&2
+		if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::warning::$msg"; fi
+	fi
+elif [[ "$next_ipatool" != "$current_ipatool" ]]; then
 	go get "$IPATOOL_MODULE@$next_ipatool"
 	go mod tidy
 	changes+=("ipatool $current_ipatool -> $next_ipatool")

@@ -31,7 +31,7 @@ jobs:
           go test -race ./...
           . ./deps.env
           GOBIN="$RUNNER_TEMP/bin" go install "github.com/DrWhax/unfairplay/cmd/unfairplay@$UNFAIRPLAY_VERSION"
-          GOBIN="$RUNNER_TEMP/bin" go install "github.com/majd/ipatool/v2@$(go list -m -f '{{.Version}}' github.com/majd/ipatool/v2)"
+          go build -o "$RUNNER_TEMP/bin/ipatool" github.com/majd/ipatool/v2
       - if: steps.update.outputs.changed == 'true'
         id: commit
         run: |

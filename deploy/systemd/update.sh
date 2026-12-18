@@ -40,10 +40,10 @@ main() {
 		go test ./...
 		rm -rf "$release.tmp" && mkdir -p "$release.tmp/bin"
 		go build -trimpath -o "$release.tmp/bin/unfairplay-bot" .
-		ipatool=$(go list -m -f '{{.Version}}' github.com/majd/ipatool/v2)
+		# Built from this module (a go.mod tool) so it honours go.mod's replace.
+		go build -trimpath -o "$release.tmp/bin/ipatool" github.com/majd/ipatool/v2
 		# shellcheck disable=SC1091
 		. ./deps.env
-		GOBIN=$release.tmp/bin GOFLAGS= go install -trimpath "github.com/majd/ipatool/v2@$ipatool"
 		GOBIN=$release.tmp/bin GOFLAGS= CGO_ENABLED=0 go install -trimpath "github.com/DrWhax/unfairplay/cmd/unfairplay@$UNFAIRPLAY_VERSION"
 		echo "UNFAIRPLAY_REF=$UNFAIRPLAY_VERSION" >"$release.tmp/build.env"
 		chmod -R a+rX "$release.tmp"
