@@ -5,7 +5,7 @@ go 1.26.5
 require (
 	github.com/byteness/keyring v1.9.0
 	github.com/juju/persistent-cookiejar v1.0.0
-	github.com/majd/ipatool/v2 v2.8.2-0.20261214004609-c06da8805a20
+	github.com/majd/ipatool/v2 v2.8.2
 	github.com/schollz/progressbar/v3 v3.19.1
 	howett.net/plist v1.0.1
 )
@@ -90,7 +90,5 @@ require (
 	gopkg.in/errgo.v1 v1.0.1 // indirect
 	gopkg.in/retry.v1 v1.0.3 // indirect
 )
-
-replace github.com/majd/ipatool/v2 => github.com/missuo/ipatool/v2 v2.0.0-20261218061803-3b3288c23b69
 
 tool github.com/majd/ipatool/v2
