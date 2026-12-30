@@ -5,7 +5,7 @@ go 1.26.5
 require (
 	github.com/byteness/keyring v1.9.0
 	github.com/juju/persistent-cookiejar v1.0.0
-	github.com/majd/ipatool/v2 v2.8.4-0.20261229221746-893e0439a7f1
+	github.com/majd/ipatool/v2 v2.8.4-0.20261230073345-758c1a31c14f
 	github.com/schollz/progressbar/v3 v3.19.1
 	howett.net/plist v1.0.1
 )
@@ -15,7 +15,7 @@ require (
 	github.com/1password/onepassword-sdk-go v0.4.1-beta.1 // indirect
 	github.com/VividCortex/ewma v1.2.0 // indirect
 	github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d // indirect
-	github.com/andybalholm/brotli v1.2.1 // indirect
+	github.com/andybalholm/brotli v1.2.7 // indirect
 	github.com/apex/log v1.9.0 // indirect
 	github.com/avast/retry-go v3.0.0+incompatible // indirect
 	github.com/blacktop/go-dwarf v1.0.14 // indirect
